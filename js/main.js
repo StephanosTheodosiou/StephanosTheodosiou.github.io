@@ -154,25 +154,6 @@ window.addEventListener('scroll', () => {
   });
 });
 
-// ---- Project Card 3D Tilt ----
-document.querySelectorAll('.project-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -8;
-    const rotateY = ((x - centerX) / centerX) * 8;
-    card.style.transform =
-      `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
-});
-
 // ---- Smooth Scroll for nav links ----
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', (e) => {
@@ -340,14 +321,23 @@ function openProjectModal(card) {
   const githubLink = card.querySelector('.link-github');
   const demoLink = card.querySelector('.link-demo');
   const videoUrl = card.dataset.video || '';
+  const details = card.querySelector('.project-details');
 
-  const photo = card.querySelector('.frame-photo');
+  // A dedicated data-media image wins; otherwise show the selected device's screenshot
+  const isPhone = card.querySelector('.project-frame')?.dataset.device === 'phone';
+  const photo = card.querySelector(isPhone ? '.phone-screen .frame-photo' : '.laptop-screen .frame-photo');
+  const mediaSrc = card.dataset.media || photo?.src;
 
   modalTitle.textContent = title;
-  modalDescription.textContent = description;
+  if (details) {
+    modalDescription.innerHTML = details.innerHTML;
+  } else {
+    modalDescription.textContent = description;
+  }
   modalTags.innerHTML = tags.map(t => `<span>${t}</span>`).join('');
-  modalMedia.innerHTML = photo
-    ? `<img src="${photo.src}" alt="${title} preview" />`
+  modalMedia.classList.toggle('is-phone', !card.dataset.media && isPhone && !!photo);
+  modalMedia.innerHTML = mediaSrc
+    ? `<img src="${mediaSrc}" alt="${title} preview" />`
     : modalDefaultMedia;
 
   modalGithub.hidden = !githubLink;
@@ -375,14 +365,31 @@ function closeProjectModal() {
 
 document.querySelectorAll('.project-card').forEach(card => {
   card.addEventListener('click', (e) => {
-    if (e.target.closest('a')) return;
+    if (e.target.closest('a, button')) return;
     openProjectModal(card);
   });
   card.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a, button')) {
       e.preventDefault();
       openProjectModal(card);
     }
+  });
+});
+
+// ---- Project Device Toggle (laptop / phone preview) ----
+document.querySelectorAll('.device-toggle').forEach(toggle => {
+  const frame = toggle.closest('.project-frame');
+  const btns = toggle.querySelectorAll('.device-btn');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      frame.dataset.device = btn.dataset.device;
+      btns.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive);
+      });
+    });
   });
 });
 

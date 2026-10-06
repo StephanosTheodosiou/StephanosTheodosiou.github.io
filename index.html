@@ -690,14 +690,41 @@
               role="button"
               aria-haspopup="dialog"
               aria-label="View details for Garmin Running Log"
+              data-media="img/projects/media-picture-running.png"
             >
-              <div class="project-frame">
+              <div class="project-frame" data-device="laptop">
+                <div
+                  class="device-toggle"
+                  role="group"
+                  aria-label="Preview device"
+                >
+                  <button
+                    type="button"
+                    class="device-btn active"
+                    data-device="laptop"
+                    aria-pressed="true"
+                    aria-label="Show web app preview"
+                    title="Web app"
+                  >
+                    <i class="fas fa-laptop"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="device-btn"
+                    data-device="phone"
+                    aria-pressed="false"
+                    aria-label="Show mobile app preview"
+                    title="Mobile app"
+                  >
+                    <i class="fas fa-mobile-screen-button"></i>
+                  </button>
+                </div>
                 <div class="laptop-stage">
                   <div class="laptop-screen">
                     <img
                       class="frame-photo"
-                      src="img/projects/runninglog.jpg"
-                      alt="Garmin Running Log preview"
+                      src="img/projects/garmin-log.jpg"
+                      alt="Running Log web dashboard preview"
                       loading="lazy"
                       onerror="this.remove()"
                       onload="this.nextElementSibling.style.display='none'"
@@ -714,6 +741,25 @@
                   </div>
                 </div>
                 <div class="laptop-base"></div>
+                <div class="phone-stage">
+                  <div class="phone">
+                    <div class="phone-screen">
+                      <img
+                        class="frame-photo"
+                        src="img/projects/mobile-running.jpg"
+                        alt="Running Log mobile app dashboard preview"
+                        loading="lazy"
+                        onerror="this.remove()"
+                        onload="this.nextElementSibling.style.display='none'"
+                      />
+                      <div class="frame-placeholder">
+                        <i class="fas fa-running"></i>
+                        <span class="frame-caption">Preview coming soon</span>
+                      </div>
+                      <span class="phone-camera"></span>
+                    </div>
+                  </div>
+                </div>
               </div>
               <div class="project-body">
                 <div class="project-top">
@@ -729,17 +775,80 @@
                   </div>
                 </div>
                 <p class="project-desc">
-                  Self-hosted Flask tool that authenticates directly with
-                  Garmin Connect — full two-step MFA flow included — and
-                  generates coach-ready CSV, text and PDF reports from your
-                  running history, with optional per-lap pace/HR/split
-                  detail. No third-party service ever sees your credentials
-                  or data.
+                  Personal training dashboard for Garmin runners — a web app
+                  and a React Native mobile app on a Flask API. Signs in to
+                  Garmin Connect (2FA supported) and turns raw activity data
+                  into weekly volume charts, personal records, GPS routes with
+                  scrubbable pace/HR charts, and TXT/PDF reports.
                 </p>
                 <div class="project-tags">
-                  <span>Python</span><span>Flask</span><span>ReportLab</span
-                  ><span>JavaScript</span>
+                  <span>Python</span><span>Flask</span
+                  ><span>React Native</span><span>Expo</span
+                  ><span>TypeScript</span><span>ReportLab</span>
                 </div>
+                <template class="project-details">
+                  <p>
+                    Running Log is a personal training dashboard for runners
+                    who use Garmin watches. It signs in to Garmin Connect
+                    (two-factor authentication supported) and presents your
+                    running data in a cleaner, faster interface than Garmin's
+                    own app — on the web and as a native mobile app.
+                  </p>
+                  <h4>What it does</h4>
+                  <ul>
+                    <li>
+                      Weekly training-volume chart, calendar heatmap of running
+                      days, and a weekly distance goal tracker
+                    </li>
+                    <li>
+                      Personal records: fastest pace, longest distance and
+                      duration, most calories
+                    </li>
+                    <li>
+                      Run detail screen: GPS route on a dark map, pace and
+                      heart-rate charts you can scrub with your finger while a
+                      marker follows your position on the route, and a lap
+                      splits table that highlights your fastest lap
+                    </li>
+                    <li>
+                      Export any date range to TXT or a formatted PDF report,
+                      optionally with lap-by-lap splits
+                    </li>
+                    <li>
+                      One-tap shareable images for Instagram Stories or
+                      WhatsApp, in the app's own visual identity
+                    </li>
+                  </ul>
+                  <h4>How it's built</h4>
+                  <ul>
+                    <li>
+                      <strong>Backend</strong> — Python and Flask REST API with
+                      bearer-token auth, sessions saved to disk with automatic
+                      token refresh, per-user caching, and PDF generation with
+                      ReportLab. Deployed on Render with gunicorn, configured
+                      as code.
+                    </li>
+                    <li>
+                      <strong>Web app</strong> — single-page app in vanilla
+                      JavaScript, HTML and CSS, served from the same origin as
+                      the API.
+                    </li>
+                    <li>
+                      <strong>Mobile app</strong> — React Native with Expo and
+                      TypeScript; React Navigation, encrypted token storage,
+                      custom SVG charts, a Leaflet map (chosen because it needs
+                      no Google Maps API key or billing account), haptic
+                      feedback, and safe-area layouts that fit any device.
+                    </li>
+                    <li>
+                      <strong>Data processing</strong> — parses Garmin's raw
+                      column-based activity data, smooths and downsamples it
+                      for mobile, and corrects GPS coordinates for latitude so
+                      route shapes keep their true proportions. Covered by
+                      unit tests.
+                    </li>
+                  </ul>
+                </template>
                 <span class="project-view-more"
                   >View Details <i class="fas fa-arrow-right"></i
                 ></span>
@@ -894,7 +1003,7 @@
             <h3 id="modalTitle"></h3>
             <div class="modal-tags" id="modalTags"></div>
           </div>
-          <p class="modal-description" id="modalDescription"></p>
+          <div class="modal-description" id="modalDescription"></div>
           <div class="modal-actions">
             <a
               class="btn-primary modal-action-github"
