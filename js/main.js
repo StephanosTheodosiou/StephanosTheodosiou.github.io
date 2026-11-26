@@ -242,27 +242,6 @@ document.querySelectorAll('.tab-switcher').forEach(switcher => {
     });
   });
 });
-// ========== THEME TOGGLE ==========
-const themeToggle = document.getElementById('themeToggle');
-const htmlEl = document.documentElement;
-
-// Load saved theme or default to dark
-const savedTheme = localStorage.getItem('theme') || 'dark';
-htmlEl.setAttribute('data-theme', savedTheme);
-
-themeToggle.addEventListener('click', () => {
-  const currentTheme = htmlEl.getAttribute('data-theme');
-  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-  htmlEl.setAttribute('data-theme', newTheme);
-  localStorage.setItem('theme', newTheme);
-
-  // Ripple effect feedback
-  themeToggle.style.transform = 'scale(0.9)';
-  setTimeout(() => {
-    themeToggle.style.transform = '';
-  }, 150);
-});
 // ========== HEXAGON STAGGER REVEAL ==========
 const hexagons = document.querySelectorAll('.hex');
 
