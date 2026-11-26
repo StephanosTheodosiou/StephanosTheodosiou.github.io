@@ -139,10 +139,7 @@
       <canvas id="three-canvas"></canvas>
 
       <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          Welcome to my portfolio!
-        </div>
+        <div class="hero-badge">>hello world!</div>
 
         <h1 class="hero-title">
           <span class="line">Stephanos</span>
@@ -156,7 +153,7 @@
         <div class="hero-cta">
           <a
             href="StephanosTheodosiou_Cv.pdf"
-            download="StephanosTheodosiou_Cv.pdf"
+            download="Stephanos_Theodosiou_cv(2).pdf"
             class="btn-primary"
           >
             <i class="fas fa-download"></i> Download CV
@@ -185,6 +182,15 @@
       <!-- Avatar -->
       <div class="hero-avatar">
         <div class="avatar-photo">
+          <img
+            src="img/profile-avatar.jpg"
+            alt="Portrait of Stephanos Theodosiou"
+            width="800"
+            height="800"
+            decoding="async"
+            onerror="this.remove()"
+            onload="this.nextElementSibling.style.display = 'none'"
+          />
           <i class="fas fa-user"></i>
         </div>
       </div>
@@ -240,9 +246,8 @@
             </p>
             <div class="about-tags">
               <span class="tag">Angular</span>
-              <span class="tag">TypeScript</span>
+              <span class="tag">JavaScript</span>
               <span class="tag">Python</span>
-              <span class="tag">Java</span>
               <span class="tag">.NET</span>
               <span class="tag">SQL</span>
             </div>
@@ -452,14 +457,14 @@
               <div class="timeline-dot"></div>
               <div class="timeline-content">
                 <div class="timeline-header">
-                  <h3>Software Developer</h3>
+                  <h3>Full Stack Developer</h3>
                   <span class="timeline-badge current">Current</span>
                 </div>
                 <p class="timeline-company">
                   <i class="fas fa-building"></i> 3AHealth · Nicosia, Cyprus
                 </p>
                 <p class="timeline-date">
-                  <i class="fas fa-calendar"></i> Jun 2025 – Present
+                  <i class="fas fa-calendar"></i> March 2026 – Present
                 </p>
                 <ul class="timeline-points">
                   <li>
@@ -484,7 +489,43 @@
               <div class="timeline-dot"></div>
               <div class="timeline-content">
                 <div class="timeline-header">
-                  <h3>Full-Stack Intern Software Developer</h3>
+                  <h3>Intern Software Developer</h3>
+                </div>
+                <p class="timeline-company">
+                  <i class="fas fa-building"></i> 3AHealth · Nicosia, Cyprus
+                </p>
+                <p class="timeline-date">
+                  <i class="fas fa-calendar"></i> May 2025 – Sep 2025
+                </p>
+                <ul class="timeline-points">
+                  <li>
+                    Front-end development using Angular and TypeScript, focusing
+                    on modular UI components and responsive design with Angular
+                    Material.
+                  </li>
+                  <li>
+                    Contributed to Full-stack development with Angular
+                    (Front-end) and .NET (Back-end), actively working on new
+                    features and business modules.
+                  </li>
+                  <li>
+                    Integrating with RESTful APIs and handling data using
+                    Angular's HTTPClient, while ensuring secure and optimized
+                    communication between front-end and backend.
+                  </li>
+                  <li>
+                    Working with tools like Git to ensure efficient development
+                    workflows.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="timeline-header">
+                  <h3>Intern Software Developer</h3>
                 </div>
                 <p class="timeline-company">
                   <i class="fas fa-building"></i> 3AHealth · Nicosia, Cyprus
@@ -573,7 +614,7 @@
                       alt="OSRH – Ride-Hailing System preview"
                       loading="lazy"
                       onerror="this.remove()"
-                      onload="this.nextElementSibling.style.display='none'"
+                      onload="this.nextElementSibling.style.display = 'none'"
                     />
                     <div class="frame-placeholder">
                       <i class="fas fa-car"></i>
@@ -602,10 +643,10 @@
                   </div>
                 </div>
                 <p class="project-desc">
-                  Full-stack ride-hailing platform built with PHP & SQL
-                  Server. Features role-based access, GDPR compliance,
-                  real-time ride matching with Haversine formula, and
-                  SERIALIZABLE transaction isolation.
+                  Full-stack ride-hailing platform built with PHP & SQL Server.
+                  Features role-based access, GDPR compliance, real-time ride
+                  matching with Haversine formula, and SERIALIZABLE transaction
+                  isolation.
                 </p>
                 <div class="project-tags">
                   <span>PHP</span><span>SQL Server</span><span>GDPR</span
@@ -622,18 +663,18 @@
               tabindex="0"
               role="button"
               aria-haspopup="dialog"
-              aria-label="View details for Personal Portfolio Website"
+              aria-label="View details for Cyprus Travel Web Application"
             >
               <div class="project-frame">
                 <div class="laptop-stage">
                   <div class="laptop-screen">
                     <img
                       class="frame-photo"
-                      src="img/projects/portfolio.jpg"
-                      alt="Personal Portfolio Website preview"
+                      src="img/projects/cyprus-travel.jpg"
+                      alt="Cyprus Travel Web Application preview"
                       loading="lazy"
                       onerror="this.remove()"
-                      onload="this.nextElementSibling.style.display='none'"
+                      onload="this.nextElementSibling.style.display = 'none'"
                     />
                     <div class="frame-placeholder">
                       <i class="fas fa-globe"></i>
@@ -650,34 +691,122 @@
               </div>
               <div class="project-body">
                 <div class="project-top">
-                  <h3>Personal Portfolio Website</h3>
+                  <h3>Cyprus Travel Web Application</h3>
                   <div class="project-links">
                     <a
                       class="link-github"
-                      href="https://github.com/StephanosTheodosiou/StephanosTheodosiou.github.io"
+                      href="https://github.com/cs-department-ucy/epl425-internet-technologies-assignment-1-stephanostheodosiou"
                       target="_blank"
                       aria-label="View source on GitHub"
                       ><i class="fab fa-github"></i
                     ></a>
-                    <a
-                      class="link-demo"
-                      href="https://stephanostheodosiou.github.io"
-                      target="_blank"
-                      aria-label="Open live site"
-                      ><i class="fas fa-external-link-alt"></i
-                    ></a>
                   </div>
                 </div>
                 <p class="project-desc">
-                  This very website — built from scratch with HTML, CSS &
-                  JavaScript. Features a 3D Three.js background, GSAP scroll
-                  animations, glassmorphism design and full mobile
-                  responsiveness.
+                  I built this individual project for the Internet Technologies
+                  course at the University of Cyprus. The app has three views
+                  (Destinations, Weather and Reviews), and the navigation bar
+                  switches between them without reloading the page. It combines
+                  several public APIs on the front end with my own PHP and MySQL
+                  back end for user reviews.
                 </p>
                 <div class="project-tags">
                   <span>HTML</span><span>CSS</span><span>JavaScript</span
-                  ><span>Three.js</span><span>GSAP</span>
+                  ><span>PHP</span><span>MySQL</span><span>AJAX</span
+                  ><span>OpenLayers</span><span>Plotly.js</span>
                 </div>
+                <template class="project-details">
+                  <p>
+                    Cyprus Travel is a single-page travel guide to Cyprus, built
+                    as an individual project for the Internet Technologies course
+                    at the University of Cyprus. Visitors can browse attractions,
+                    check the weather and air quality for a city, and read or
+                    leave reviews — all without the page reloading. The front end
+                    combines several public APIs, and reviews are stored by my own
+                    PHP and MySQL back end.
+                  </p>
+                  <h4>Features</h4>
+                  <ul>
+                    <li>
+                      <strong>Destinations</strong> — eight attractions shown as
+                      Bootstrap cards, in a grid that goes from four columns on
+                      desktop to one on mobile, under a parallax header image.
+                    </li>
+                    <li>
+                      <strong>Weather Dashboard</strong> — pick a city to see:
+                      <ul>
+                        <li>current conditions</li>
+                        <li>
+                          an OpenLayers map with temperature and precipitation
+                          layers
+                        </li>
+                        <li>
+                          gauges for the 5-day maximum temperature, humidity and
+                          pressure
+                        </li>
+                        <li>line charts of the full forecast</li>
+                        <li>
+                          live air-quality readings (AQI, PM2.5, PM10, CO, NO₂,
+                          O₃, SO₂)
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Reviews</strong> — a table of previous reviews,
+                      newest first, and a modal form for submitting a new one.
+                    </li>
+                  </ul>
+                  <h4>How it's built</h4>
+                  <ul>
+                    <li>
+                      <strong>REST endpoint in PHP</strong> — a single
+                      <code>reviews.php</code> handles both GET and POST.
+                      <ul>
+                        <li>
+                          Each failure type gets its own HTTP status: 415 for the
+                          wrong content type, 400 for malformed JSON, 422 for
+                          invalid fields and 500 for database errors.
+                        </li>
+                        <li>
+                          The database connection is opened only after
+                          validation passes, and it is closed on every path.
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Database safety</strong> — all queries use mysqli
+                      prepared statements with the utf8mb4 character set.
+                    </li>
+                    <li>
+                      <strong>Matching validation</strong> — the form checks the
+                      same rules as the server, for example name length after
+                      trimming and that the visit date isn't in the future in
+                      Cyprus time. Users get instant feedback, and the server
+                      still has the final say.
+                    </li>
+                    <li>
+                      <strong>Resilient loading states</strong>
+                      <ul>
+                        <li>
+                          The city dropdown stays disabled until the cities have
+                          loaded.
+                        </li>
+                        <li>
+                          The current weather and forecast are fetched in
+                          parallel with <code>Promise.all</code>.
+                        </li>
+                        <li>
+                          If air-quality data is missing, the weather results
+                          still appear.
+                        </li>
+                        <li>
+                          While a review is saving, the save button is disabled
+                          and the modal can't be dismissed.
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </template>
                 <span class="project-view-more"
                   >View Details <i class="fas fa-arrow-right"></i
                 ></span>
@@ -727,7 +856,7 @@
                       alt="Running Log web dashboard preview"
                       loading="lazy"
                       onerror="this.remove()"
-                      onload="this.nextElementSibling.style.display='none'"
+                      onload="this.nextElementSibling.style.display = 'none'"
                     />
                     <div class="frame-placeholder">
                       <i class="fas fa-running"></i>
@@ -750,7 +879,7 @@
                         alt="Running Log mobile app dashboard preview"
                         loading="lazy"
                         onerror="this.remove()"
-                        onload="this.nextElementSibling.style.display='none'"
+                        onload="this.nextElementSibling.style.display = 'none'"
                       />
                       <div class="frame-placeholder">
                         <i class="fas fa-running"></i>
@@ -775,21 +904,21 @@
                   </div>
                 </div>
                 <p class="project-desc">
-                  Personal training dashboard for Garmin runners — a web app
-                  and a React Native mobile app on a Flask API. Signs in to
-                  Garmin Connect (2FA supported) and turns raw activity data
-                  into weekly volume charts, personal records, GPS routes with
+                  Personal training dashboard for Garmin runners — a web app and
+                  a React Native mobile app on a Flask API. Signs in to Garmin
+                  Connect (2FA supported) and turns raw activity data into
+                  weekly volume charts, personal records, GPS routes with
                   scrubbable pace/HR charts, and TXT/PDF reports.
                 </p>
                 <div class="project-tags">
-                  <span>Python</span><span>Flask</span
-                  ><span>React Native</span><span>Expo</span
-                  ><span>TypeScript</span><span>ReportLab</span>
+                  <span>Python</span><span>Flask</span><span>React Native</span
+                  ><span>Expo</span><span>TypeScript</span
+                  ><span>ReportLab</span>
                 </div>
                 <template class="project-details">
                   <p>
-                    Running Log is a personal training dashboard for runners
-                    who use Garmin watches. It signs in to Garmin Connect
+                    Running Log is a personal training dashboard for runners who
+                    use Garmin watches. It signs in to Garmin Connect
                     (two-factor authentication supported) and presents your
                     running data in a cleaner, faster interface than Garmin's
                     own app — on the web and as a native mobile app.
@@ -825,8 +954,8 @@
                       <strong>Backend</strong> — Python and Flask REST API with
                       bearer-token auth, sessions saved to disk with automatic
                       token refresh, per-user caching, and PDF generation with
-                      ReportLab. Deployed on Render with gunicorn, configured
-                      as code.
+                      ReportLab. Deployed on Render with gunicorn, configured as
+                      code.
                     </li>
                     <li>
                       <strong>Web app</strong> — single-page app in vanilla
@@ -842,10 +971,9 @@
                     </li>
                     <li>
                       <strong>Data processing</strong> — parses Garmin's raw
-                      column-based activity data, smooths and downsamples it
-                      for mobile, and corrects GPS coordinates for latitude so
-                      route shapes keep their true proportions. Covered by
-                      unit tests.
+                      column-based activity data, smooths and downsamples it for
+                      mobile, and corrects GPS coordinates for latitude so route
+                      shapes keep their true proportions. Covered by unit tests.
                     </li>
                   </ul>
                 </template>
@@ -876,7 +1004,7 @@
                       alt="FHIR Security Scanner preview"
                       loading="lazy"
                       onerror="this.remove()"
-                      onload="this.nextElementSibling.style.display='none'"
+                      onload="this.nextElementSibling.style.display = 'none'"
                     />
                     <div class="frame-placeholder">
                       <i class="fas fa-shield-halved"></i>
@@ -906,12 +1034,11 @@
                 </div>
                 <p class="project-desc">
                   Full-stack security tool that scans healthcare FHIR servers
-                  for real-world API misconfigurations — unauthenticated
-                  Patient access, Broken Object-Level Authorization (BOLA)
-                  across patient records, and missing SMART-on-FHIR security
-                  metadata — via a pluggable .NET check-registry and a React
-                  findings dashboard with severity, evidence and
-                  remediation.
+                  for real-world API misconfigurations — unauthenticated Patient
+                  access, Broken Object-Level Authorization (BOLA) across
+                  patient records, and missing SMART-on-FHIR security metadata —
+                  via a pluggable .NET check-registry and a React findings
+                  dashboard with severity, evidence and remediation.
                 </p>
                 <div class="project-tags">
                   <span>.NET 9</span><span>React</span><span>TypeScript</span
@@ -1011,16 +1138,6 @@
               target="_blank"
               ><i class="fab fa-github"></i> View Code</a
             >
-            <a
-              class="btn-ghost modal-action-demo"
-              id="modalDemo"
-              target="_blank"
-              hidden
-              ><i class="fas fa-external-link-alt"></i> Live Demo</a
-            >
-            <button class="btn-ghost modal-action-video" id="modalVideoBtn" hidden>
-              <i class="fas fa-circle-play"></i> Watch Demo
-            </button>
           </div>
         </div>
       </div>
