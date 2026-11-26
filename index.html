@@ -278,154 +278,196 @@
 
     <!-- ========== SKILLS ========== -->
     <section id="skills" class="section dark-section">
-      <div class="container">
-        <h2 class="section-title">My <span class="accent">Tech Stack</span></h2>
-        <p class="skills-intro">
-          Technologies I work with daily — from frontend frameworks to databases
-          and DevOps tools.
-        </p>
+      <div class="container stack-layout">
+        <!-- Left: title, intro and category cards -->
+        <div class="stack-aside reveal">
+          <h2 class="section-title stack-title">
+            <span>My</span>
+            <span class="accent">Tech</span>
+            <span class="accent">Stack</span>
+          </h2>
+          <p class="stack-intro">
+            What I build with every day — and the tooling I use to break things
+            apart in security research.
+          </p>
 
-        <div class="hex-grid">
-          <!-- Row 1 - Frontend -->
-          <div class="hex reveal" data-category="frontend">
-            <div class="hex-inner">
-              <i class="fab fa-angular"></i>
-              <span class="hex-label">Angular</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="frontend">
-            <div class="hex-inner">
-              <i class="fab fa-js"></i>
-              <span class="hex-label">TypeScript</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="frontend">
-            <div class="hex-inner">
-              <i class="fab fa-react"></i>
-              <span class="hex-label">React</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="frontend">
-            <div class="hex-inner">
-              <i class="fab fa-html5"></i>
-              <span class="hex-label">HTML5</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="frontend">
-            <div class="hex-inner">
-              <i class="fab fa-css3-alt"></i>
-              <span class="hex-label">CSS3</span>
-            </div>
-          </div>
-
-          <!-- Row 2 - Backend -->
-          <div class="hex reveal" data-category="backend">
-            <div class="hex-inner">
-              <i class="fas fa-server"></i>
-              <span class="hex-label">.NET</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="backend">
-            <div class="hex-inner">
-              <i class="fas fa-hashtag"></i>
-              <span class="hex-label">C#</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="backend">
-            <div class="hex-inner">
-              <i class="fab fa-java"></i>
-              <span class="hex-label">Java</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="backend">
-            <div class="hex-inner">
-              <i class="fab fa-python"></i>
-              <span class="hex-label">Python</span>
-            </div>
-          </div>
-
-          <!-- Row 3 - Backend + Database -->
-          <div class="hex reveal" data-category="backend">
-            <div class="hex-inner">
-              <i class="fab fa-php"></i>
-              <span class="hex-label">PHP</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="backend">
-            <div class="hex-inner">
-              <i class="fas fa-code"></i>
-              <span class="hex-label">C / C++</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="database">
-            <div class="hex-inner">
-              <i class="fas fa-database"></i>
-              <span class="hex-label">SQL Server</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="database">
-            <div class="hex-inner">
-              <i class="fas fa-database"></i>
-              <span class="hex-label">MySQL</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="devops">
-            <div class="hex-inner">
-              <i class="fab fa-git-alt"></i>
-              <span class="hex-label">Git</span>
-            </div>
-          </div>
-
-          <!-- Row 4 - DevOps -->
-          <div class="hex reveal" data-category="devops">
-            <div class="hex-inner">
-              <i class="fab fa-github"></i>
-              <span class="hex-label">GitHub</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="devops">
-            <div class="hex-inner">
-              <i class="fab fa-microsoft"></i>
-              <span class="hex-label">Azure</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="devops">
-            <div class="hex-inner">
-              <i class="fas fa-file-code"></i>
-              <span class="hex-label">Swagger</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="frontend">
-            <div class="hex-inner">
-              <i class="fab fa-wordpress"></i>
-              <span class="hex-label">WordPress</span>
-            </div>
-          </div>
-          <div class="hex reveal" data-category="frontend">
-            <div class="hex-inner">
-              <i class="fab fa-figma"></i>
-              <span class="hex-label">Figma</span>
-            </div>
+          <div class="stack-cards">
+            <button
+              type="button"
+              class="stack-card active"
+              data-stack="stack"
+              aria-controls="codePanelStack"
+              aria-pressed="true"
+            >
+              <span class="stack-card-icon"><i class="fas fa-code"></i></span>
+              <span class="stack-card-text">
+                <span class="stack-card-title">Development</span>
+                <span class="stack-card-sub"
+                  >Full-stack · web &amp; healthcare</span
+                >
+              </span>
+            </button>
+            <button
+              type="button"
+              class="stack-card stack-card-security"
+              data-stack="security"
+              aria-controls="codePanelSecurity"
+              aria-pressed="false"
+            >
+              <span class="stack-card-icon"
+                ><i class="fas fa-shield-halved"></i
+              ></span>
+              <span class="stack-card-text">
+                <span class="stack-card-title">Cybersecurity</span>
+                <span class="stack-card-sub"
+                  >Pentesting · reversing · research</span
+                >
+              </span>
+            </button>
           </div>
         </div>
 
-        <!-- Skill Categories Legend -->
-        <div class="skill-legend">
-          <div class="legend-item">
-            <span class="legend-dot frontend"></span>
-            <span>Frontend</span>
+        <!-- Right: code editor window -->
+        <div class="code-window reveal">
+          <div class="code-header">
+            <div class="code-tabs" role="tablist" aria-label="Tech stack files">
+              <button
+                type="button"
+                class="code-tab active"
+                id="codeTabStack"
+                role="tab"
+                data-stack="stack"
+                aria-selected="true"
+                aria-controls="codePanelStack"
+              >
+                stack.config.ts
+              </button>
+              <button
+                type="button"
+                class="code-tab"
+                id="codeTabSecurity"
+                role="tab"
+                data-stack="security"
+                aria-selected="false"
+                aria-controls="codePanelSecurity"
+                tabindex="-1"
+              >
+                security.config.ts
+              </button>
+            </div>
+            <span class="code-lang">TypeScript</span>
           </div>
-          <div class="legend-item">
-            <span class="legend-dot backend"></span>
-            <span>Backend</span>
+
+          <div class="code-body">
+            <div
+              class="code-panel"
+              id="codePanelStack"
+              role="tabpanel"
+              aria-labelledby="codeTabStack"
+              data-stack="stack"
+            >
+              <ol class="code-lines">
+                <li>
+                  <span class="tok-kw">export const</span>
+                  <span class="tok-id">stack</span> = {
+                </li>
+                <li>
+                  <span class="tok-key key-teal">frontend:</span>
+                  [<span class="tok-str">'Angular'</span>,
+                  <span class="tok-str">'TypeScript'</span>,
+                  <span class="tok-str">'JavaScript'</span>,
+                  <span class="tok-str">'React'</span>,
+                  <span class="tok-str">'HTML5'</span>,
+                  <span class="tok-str">'CSS3'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-sky">backend:</span>
+                  [<span class="tok-str">'C#'</span>,
+                  <span class="tok-str">'.NET'</span>,
+                  <span class="tok-str">'Java'</span>,
+                  <span class="tok-str">'Python'</span>,
+                  <span class="tok-str">'PHP'</span>,
+                  <span class="tok-str">'C/C++'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-green">database:</span>
+                  [<span class="tok-str">'SQL Server'</span>,
+                  <span class="tok-str">'MySQL'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-amber">devops:</span>
+                  [<span class="tok-str">'Git'</span>,
+                  <span class="tok-str">'GitHub'</span>,
+                  <span class="tok-str">'Azure'</span>,
+                  <span class="tok-str">'Swagger'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-amber">tools:</span>
+                  [<span class="tok-str">'WordPress'</span>,
+                  <span class="tok-str">'Figma'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-plain">healthcare:</span>
+                  [<span class="tok-str">'FHIR'</span>,
+                  <span class="tok-str">'HL7'</span>,
+                  <span class="tok-str">'IHE'</span>],
+                  <span class="tok-com">// interop standards</span>
+                </li>
+                <li>} <span class="tok-kw">as const</span>;</li>
+              </ol>
+            </div>
+
+            <div
+              class="code-panel"
+              id="codePanelSecurity"
+              role="tabpanel"
+              aria-labelledby="codeTabSecurity"
+              data-stack="security"
+              hidden
+            >
+              <ol class="code-lines">
+                <li>
+                  <span class="tok-kw">export const</span>
+                  <span class="tok-id">security</span> = {
+                </li>
+                <li>
+                  <span class="tok-key key-coral">focus:</span>
+                  [<span class="tok-str">'Pentesting'</span>,
+                  <span class="tok-str">'Reversing'</span>,
+                  <span class="tok-str">'Research'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-amber">tools:</span>
+                  [<span class="tok-str">'Burp Suite'</span>,
+                  <span class="tok-str">'Nmap'</span>,
+                  <span class="tok-str">'Wireshark'</span>,
+                  <span class="tok-str">'Ghidra'</span>,
+                  <span class="tok-str">'adb shell'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-coral">checks:</span>
+                  [<span class="tok-str">'BOLA'</span>,
+                  <span class="tok-str">'Unauthenticated access'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-teal">stack:</span>
+                  [<span class="tok-str">'.NET'</span>,
+                  <span class="tok-str">'Python'</span>,
+                  <span class="tok-str">'TypeScript'</span>],
+                </li>
+                <li>
+                  <span class="tok-key key-plain">project:</span>
+                  <span class="tok-str">'FHIR Security Scanner'</span>,
+                  <span class="tok-com">// see Projects → Security</span>
+                </li>
+                <li>} <span class="tok-kw">as const</span>;</li>
+              </ol>
+            </div>
           </div>
-          <div class="legend-item">
-            <span class="legend-dot database"></span>
-            <span>Database</span>
-          </div>
-          <div class="legend-item">
-            <span class="legend-dot devops"></span>
-            <span>DevOps</span>
+
+          <div class="code-footer">
+            <span>main · <span id="codeBranch">stack</span></span>
+            <span>UTF-8 · TS</span>
           </div>
         </div>
       </div>
@@ -714,12 +756,12 @@
                 <template class="project-details">
                   <p>
                     Cyprus Travel is a single-page travel guide to Cyprus, built
-                    as an individual project for the Internet Technologies course
-                    at the University of Cyprus. Visitors can browse attractions,
-                    check the weather and air quality for a city, and read or
-                    leave reviews — all without the page reloading. The front end
-                    combines several public APIs, and reviews are stored by my own
-                    PHP and MySQL back end.
+                    as an individual project for the Internet Technologies
+                    course at the University of Cyprus. Visitors can browse
+                    attractions, check the weather and air quality for a city,
+                    and read or leave reviews — all without the page reloading.
+                    The front end combines several public APIs, and reviews are
+                    stored by my own PHP and MySQL back end.
                   </p>
                   <h4>Features</h4>
                   <ul>
@@ -759,9 +801,9 @@
                       <code>reviews.php</code> handles both GET and POST.
                       <ul>
                         <li>
-                          Each failure type gets its own HTTP status: 415 for the
-                          wrong content type, 400 for malformed JSON, 422 for
-                          invalid fields and 500 for database errors.
+                          Each failure type gets its own HTTP status: 415 for
+                          the wrong content type, 400 for malformed JSON, 422
+                          for invalid fields and 500 for database errors.
                         </li>
                         <li>
                           The database connection is opened only after

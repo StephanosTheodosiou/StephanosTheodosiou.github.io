@@ -242,22 +242,65 @@ document.querySelectorAll('.tab-switcher').forEach(switcher => {
     });
   });
 });
-// ========== HEXAGON STAGGER REVEAL ==========
-const hexagons = document.querySelectorAll('.hex');
+// ========== TECH STACK SWITCHER ==========
+// The side cards and the editor tabs both switch between the
+// stack.config.ts and security.config.ts panels, and stay in sync.
+const stackSection = document.querySelector('.stack-layout');
 
-const hexObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      const index = Array.from(hexagons).indexOf(entry.target);
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, index * 50);
-      hexObserver.unobserve(entry.target);
-    }
+if (stackSection) {
+  const stackControls = stackSection.querySelectorAll('.stack-card, .code-tab');
+  const stackTabs = stackSection.querySelectorAll('.code-tab');
+  const stackPanels = stackSection.querySelectorAll('.code-panel');
+  const codeBranch = document.getElementById('codeBranch');
+  const codeBody = stackSection.querySelector('.code-body');
+
+  // Fade the code edges only when there is more code to scroll to (mostly phones)
+  function updateCodeFade() {
+    const maxScroll = codeBody.scrollWidth - codeBody.clientWidth;
+    codeBody.classList.toggle('can-scroll-left', codeBody.scrollLeft > 1);
+    codeBody.classList.toggle('can-scroll-right', codeBody.scrollLeft < maxScroll - 1);
+  }
+
+  codeBody.addEventListener('scroll', updateCodeFade, { passive: true });
+  // Re-check when the editor or its content changes size (resize, font load)
+  const codeResizeObserver = new ResizeObserver(updateCodeFade);
+  codeResizeObserver.observe(codeBody);
+  stackPanels.forEach(panel => codeResizeObserver.observe(panel));
+
+  function showStack(name) {
+    stackControls.forEach(control => {
+      const isActive = control.dataset.stack === name;
+      control.classList.toggle('active', isActive);
+      if (control.getAttribute('role') === 'tab') {
+        control.setAttribute('aria-selected', isActive);
+        control.tabIndex = isActive ? 0 : -1;
+      } else {
+        control.setAttribute('aria-pressed', isActive);
+      }
+    });
+    stackPanels.forEach(panel => {
+      panel.hidden = panel.dataset.stack !== name;
+    });
+    codeBranch.textContent = name;
+    codeBody.scrollLeft = 0; // each file opens at the start of its lines
+    updateCodeFade();
+  }
+
+  stackControls.forEach(control => {
+    control.addEventListener('click', () => showStack(control.dataset.stack));
   });
-}, { threshold: 0.1 });
 
-hexagons.forEach(hex => hexObserver.observe(hex));
+  // Arrow keys move between editor tabs (standard tablist behaviour)
+  stackTabs.forEach((tab, i) => {
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const step = e.key === 'ArrowRight' ? 1 : -1;
+      const next = stackTabs[(i + step + stackTabs.length) % stackTabs.length];
+      showStack(next.dataset.stack);
+      next.focus();
+    });
+  });
+}
 
 // ---- Back to Top ----
 const backToTop = document.getElementById('backToTop');
